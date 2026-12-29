@@ -1,0 +1,95 @@
+{
+  "name": "git-markdown-link",
+  "displayName": "Git Markdown Link",
+  "description": "Copy the selected code as a Markdown link to its GitHub location.",
+  "version": "1.0.0",
+  "publisher": "dhruv4023",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dhruv4023/git-markdown-link.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "github",
+    "markdown",
+    "permalink",
+    "link"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./out/src/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitMarkdownLink.copySelection",
+        "title": "Copy Selection as GitHub Markdown Link"
+      },
+      {
+        "command": "gitMarkdownLink.copyFile",
+        "title": "Copy File as GitHub Markdown Link"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "gitMarkdownLink.copySelection",
+          "when": "editorHasSelection && resourceScheme == file",
+          "group": "9_cutcopypaste@9"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Git Markdown Link",
+      "properties": {
+        "gitMarkdownLink.permalinkTarget": {
+          "type": "string",
+          "enum": [
+            "commit",
+            "branch"
+          ],
+          "enumDescriptions": [
+            "Link to the current commit. The link keeps pointing at the same code.",
+            "Link to the current branch. The link follows the branch, so line numbers can drift."
+          ],
+          "default": "commit",
+          "scope": "resource",
+          "description": "What generated links point to."
+        },
+        "gitMarkdownLink.includeLineRange": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Add the selected line range (#L25 or #L25-L30) to selection links."
+        },
+        "gitMarkdownLink.showConfirmation": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Show a notification after copying a link. Warnings and errors are always shown."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('out',{recursive:true,force:true})\"",
+    "compile": "tsc -p .",
+    "watch": "tsc -p . --watch",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "vscode:prepublish": "npm run clean && npm run compile",
+    "package": "npx --yes @vscode/vsce@4.1.1 package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "~1.90.0",
+    "typescript": "~5.9.3"
+  }
+}

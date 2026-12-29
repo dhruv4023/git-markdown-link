@@ -69,7 +69,7 @@ You can also use `Extensions: Install from VSIX...` in the Command Palette. VS C
 
 ## Development
 
-Requires Node.js 18 or later.
+Requires Node.js 25 or later.
 
 ```sh
 npm install
@@ -97,10 +97,10 @@ Only `extension.ts` needs VS Code at run time. The other modules are tested with
 npm run package
 ```
 
-This downloads `vsce` through `npx` and creates `git-markdown-link-0.1.0.vsix`. It requires Node.js 22 or later. With an older version, run:
+This downloads `vsce` through `npx` and creates `git-markdown-link-0.1.0.vsix`. It requires Node.js 25 or later. With an older version, run:
 
 ```sh
-npx --yes -p node@22 -p @vscode/vsce@4.1.1 vsce package --skip-license
+npx --yes -p node@25 -p @vscode/vsce@4.1.1 vsce package
 ```
 
 ### Publish to the Marketplace
@@ -123,3 +123,7 @@ git push --follow-tags
 The workflow stops if the tag does not match the version in `package.json`.
 # git-markdown-link
 # git-markdown-link
+
+## License
+
+[MIT](LICENSE)
